@@ -19,7 +19,14 @@ bin/inspect: elf/inspect.c elf/shared.h | bin
 test: all
 	python3 tests/test_scenarios.py
 
+test-guard: all
+	python3 tests/test_guard_recovery.py
+
+test-all: all
+	python3 tests/test_scenarios.py
+	python3 tests/test_guard_recovery.py
+
 clean:
 	rm -rf bin
 
-.PHONY: all test clean
+.PHONY: all test test-guard test-all clean
