@@ -1,0 +1,6 @@
+.git
+bin
+tests
+scripts
+*.md
+!README.md

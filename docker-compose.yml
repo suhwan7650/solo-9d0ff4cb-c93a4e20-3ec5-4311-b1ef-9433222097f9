@@ -1,0 +1,9 @@
+services:
+  trial-scan:
+    build: .
+    image: gsb-trial-scan:latest
+    ports:
+      - "8080:8080"
+    # 两个 ELF 进程经 POSIX 共享内存（/dev/shm）交换帧，默认 64MB 足够
+    shm_size: "64m"
+    restart: unless-stopped
